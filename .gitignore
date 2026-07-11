@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local datasets and generated artifacts
+dataset/
+dataset_roadmark_missing/
+new data1/
+annotations/
+runs/
+*.cache
+*.zip
+*.rar
+*.7z
+
+# Model weights and exported models
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+!yolo26n.pt
+
+# Desktop packaging output
+build/
+dist/
+*.spec
+
+# Local upload worktree
+.upload-worktree/
+.github-sync-worktree/
+.github-sync.lock
+RoadInsight-Deployment/

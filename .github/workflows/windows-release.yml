@@ -1,0 +1,48 @@
+name: Build RoadInsight for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app.py"
+      - "models/**"
+      - "losses/**"
+      - "tests/demo_test.py"
+      - "requirements-demo.txt"
+      - "build_windows.ps1"
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements-demo.txt
+
+      - name: Run demo checks
+        shell: pwsh
+        run: |
+          python -m compileall -q app.py tests/demo_test.py
+          python tests/demo_test.py
+          $env:QT_QPA_PLATFORM = "offscreen"
+          python app.py --ui-check build/ui-check.png
+
+      - name: Build Windows application
+        shell: pwsh
+        run: .\build_windows.ps1 -Weights .\yolo26n.pt
+
+      - name: Upload portable application
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoadInsight-Windows
+          path: dist/RoadInsight
+          if-no-files-found: error
+          retention-days: 30
